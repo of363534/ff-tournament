@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MKS – Musahim Cake Shop</title>
+<title>HHC – Hazira Homemade Cake</title>
 <style>
 :root{--bg:#fff5f7;--card:#fff;--ink:#3b1720;--soft:#8a646c;--main:#a8204a;--line:#f1d3da}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#22121a;--card:#321c25;--ink:#ffeef1;--soft:#c9a3ac;--line:#4d2d38}}
@@ -66,11 +66,18 @@ header{background:var(--card);color:var(--main);border-bottom:1px solid var(--li
 #loginGoogle{width:100%;max-width:420px;display:grid;grid-template-columns:32px 1fr 32px;align-items:center;background:#fff;color:#111;font-size:19px;border-radius:2px;padding:18px 14px;box-shadow:0 1px 4px #0001}
 #loginGoogle img{width:26px;height:26px}
 @media(prefers-color-scheme:dark){#login{background:var(--bg);color:var(--ink)}}
+nav button,nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:0;font:600 12px system-ui,sans-serif;color:var(--ink);text-decoration:none}
+nav svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav i{font-size:28px;line-height:30px;color:#1877f2}
+nav button,nav a{justify-content:center;position:relative;min-height:56px}
+nav svg{width:30px;height:30px;stroke-width:1.5}
+#count{position:absolute;top:4px;left:58%;font-size:11px;color:var(--main)}
 </style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 <header>
-  <div id="logo">MKS <span>Musahim Cake Shop</span></div>
+  <div id="logo">HHC <span>Hazira Homemade Cake</span></div>
   <div id="bar"><input id="search" type="search" placeholder="Search cakes"><button id="go">Search</button></div>
 </header>
 <main>
@@ -107,7 +114,7 @@ header{background:var(--card);color:var(--main);border-bottom:1px solid var(--li
     <button id="saveSet">Save settings</button>
   </section>
 </main>
-<nav><button id="home">🏠<br>Home</button><button id="toCart">♡<br>Wishlist <b id="count"></b></button><button id="mode">👤<br>Admin</button></nav>
+<nav><button id="home" aria-label="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M3 11l9-8 9 8M5 10v10h14V10'/></svg></button><button id="msg" aria-label="WhatsApp message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M12 3a9 9 0 11-4.500 16.800L3 21l1.200-4.500A9 9 0 0112 3z'/><path d="M8 12h.01M12 12h.01M16 12h.01" stroke-width="2.6"/></svg></button><a id="fb" aria-label="Facebook page" href="https://www.facebook.com/profile.php?id=61593698536529" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i></a><button id="toCart" aria-label="Wishlist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M2 4h4l2 12h11l2-10H6.500'/><path d='M9 20h.01M17 20h.01' stroke-width='3'/></svg><b id="count"></b></button><button id="mode" aria-label="Admin"><svg viewBox="0 0 24 24" aria-hidden="true"><path d='M4 21l5-6.500a6.500 6.500 0 116 0L20 21'/></svg></button></nav>
 <div id="toast" class="hide"></div>
 <div id="lock" class="hide"><div class="card pad">
   <p id="lockMsg"></p>
@@ -122,7 +129,7 @@ header{background:var(--card);color:var(--main);border-bottom:1px solid var(--li
     <rect x="12" y="68" width="76" height="26" rx="8"/>
     <path d="M12 77q9.5 11 19 0t19 0 19 0 19 0" fill="none" stroke="#fff" stroke-width="4"/>
   </svg>
-  <strong>MKS</strong>
+  <strong>HHC</strong>
   <p>Sweet moments start here</p>
   <button id="loginGoogle">
     <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" onerror="this.outerHTML='<b style=&quot;font:700 26px system-ui;color:#4285f4&quot;>G</b>'">
@@ -227,8 +234,8 @@ $('saveSet').onclick=()=>{
 const hash=s=>String([...s].reduce((h,ch)=>(h*31+ch.charCodeAt(0))>>>0,7));
 function show(admin){
   $('admin').classList.toggle('hide',!admin);$('shop').classList.toggle('hide',admin);
-  $('mode').textContent=admin?'Exit admin':'👤 Admin';$('bar').classList.toggle('hide',admin);
-  $('logo').textContent=admin?'Admin panel':'MKS – Musahim Cake Shop';scrollTo(0,0);
+  $('bar').classList.toggle('hide',admin);
+  $('logo').textContent=admin?'Admin panel':'HHC – Hazira Homemade Cake';scrollTo(0,0);
   if(admin){const s=db.set;$('sNotice').value=s.notice;$('sPhone').value=s.phone;$('sFee').value=s.fee;$('sColor').value=s.color}
 }
 const ask=t=>{$('lockMsg').textContent=t};
@@ -247,6 +254,7 @@ $('open').onclick=()=>{
   $('lock').classList.add('hide');show(true);
 };
 $('search').oninput=render;
+$('msg').onclick=()=>window.open(`https://wa.me/${db.set.phone||'8801315637084'}`,'_blank');
 $('home').onclick=()=>{show(false);$('search').value='';render()};
 $('toCart').onclick=()=>{show(false);$('cartTop').scrollIntoView()};
 // Home page extras
