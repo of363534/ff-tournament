@@ -1,1 +1,302 @@
-# ff-tournament
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MKS – Musahim Cake Shop</title>
+<style>
+:root{--bg:#fff5f7;--card:#fff;--ink:#3b1720;--soft:#8a646c;--main:#a8204a;--line:#f1d3da}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#22121a;--card:#321c25;--ink:#ffeef1;--soft:#c9a3ac;--line:#4d2d38}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,sans-serif;padding-bottom:40px}
+header{background:var(--main);color:#fff;padding:24px 18px 30px;border-radius:0 0 50% 50%/0 0 22px 22px;display:flex;justify-content:space-between;gap:10px}
+h1{font:700 36px Georgia,serif}h2{font:700 21px Georgia,serif;margin:18px 0 10px}
+main{max-width:640px;margin:auto;padding:0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:8px}
+.pad{padding:10px}
+.pic{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+small{color:var(--soft);display:block}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 14px;background:var(--main);color:#fff}
+button:disabled{opacity:.45}
+.alt{background:transparent;color:var(--main);border:1px solid var(--main)}
+header .alt{color:#fff;border-color:#fff;align-self:start}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:8px}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:6px 0}
+.hide{display:none}
+body{padding-bottom:84px;background:#f2f2f4}
+header{display:block;position:sticky;top:0;z-index:2;border-radius:0;padding:10px 12px}
+header input{margin:8px 0 0;border:0;background:#fff;color:#222;border-radius:4px}
+#logo{font-weight:800;font-size:22px}#logo span{font-weight:400;font-size:13px}
+main{padding:0 8px}h2{font:600 18px system-ui,sans-serif;scroll-margin-top:110px}
+#notice{margin-top:8px;padding:28px 16px;border-radius:6px;background:var(--main);color:#fff;font-size:21px;font-weight:700}
+.grid{grid-template-columns:repeat(2,1fr);gap:8px}
+.card{border:0;border-radius:6px}.pad{padding:8px}
+.price{color:var(--main);font-size:19px;font-weight:700}
+s{color:var(--soft);font-size:13px;margin-right:6px}
+.grid .pad button{width:100%;margin-top:6px;border-radius:4px;padding:8px}
+#order{width:100%}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);z-index:2}
+nav button{flex:1;background:none;color:var(--ink);font-size:12px;padding:8px}
+@media(prefers-color-scheme:dark){body{background:var(--bg)}}
+#lock{position:fixed;inset:0;z-index:5;background:#0008;display:flex;align-items:center;justify-content:center;padding:20px}
+#lock.hide{display:none}#lock .card{width:100%;max-width:340px;padding:16px}
+#toast{position:fixed;left:16px;right:16px;bottom:88px;z-index:6;background:#222;color:#fff;padding:12px;border-radius:8px;text-align:center}
+#toast.hide{display:none}
+.order{display:block;text-align:center;text-decoration:none;font-weight:600;background:var(--main);color:#fff;border-radius:4px;padding:8px 14px;margin-top:6px}
+header{background:var(--card);color:var(--main);border-bottom:1px solid var(--line)}
+#bar{display:flex;border:2px solid var(--main);border-radius:12px;padding:3px;margin-top:8px}
+#bar input{margin:0;background:transparent;color:var(--ink);border:0}#bar button{padding:6px 14px}
+#bar.hide{display:none}
+#perks{display:flex;justify-content:space-between;background:#4a3b40;color:#fff;margin:0 -8px;padding:9px 10px;font-size:12px;font-weight:600}
+#cats{display:flex;gap:6px;overflow-x:auto;padding:12px 0}
+#cats button{flex:0 0 68px;background:none;color:var(--ink);padding:0;font-size:12px}
+#cats i{display:block;font:30px/56px serif;background:var(--card);border:1px solid var(--line);border-radius:14px;width:56px;margin:0 auto 4px}
+#voucher{border:2px solid var(--main);border-radius:10px;background:var(--card);padding:10px}
+#notice{margin:0;padding:0;background:none;color:var(--main);font-size:18px}
+#hotBox{background:var(--main);border-radius:12px;padding:2px 8px 10px;margin-top:10px;color:#fff}
+#hotBox h2{margin:8px 0}#hot{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#hot div{background:var(--card);color:var(--ink);border-radius:8px;overflow:hidden;text-align:center;font-weight:700;font-size:14px}
+#hot img{margin-bottom:4px}
+#login{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;overflow:auto;background:linear-gradient(#fdfdfe,#f3f5fc 55%,#fff);color:#15195c;padding:0 14px 24px}
+#login.hide{display:none}
+#login svg{width:110px;margin-top:11vh;fill:var(--main);flex:none}
+#login strong{font:800 46px/1.1 system-ui,sans-serif;letter-spacing:1px;color:var(--main)}
+#login p{margin:28px 0 40px;font-size:19px;font-weight:600;text-align:center}
+#loginGoogle{width:100%;max-width:420px;display:grid;grid-template-columns:32px 1fr 32px;align-items:center;background:#fff;color:#111;font-size:19px;border-radius:2px;padding:18px 14px;box-shadow:0 1px 4px #0001}
+#loginGoogle img{width:26px;height:26px}
+@media(prefers-color-scheme:dark){#login{background:var(--bg);color:var(--ink)}}
+</style>
+</head>
+<body>
+<header>
+  <div id="logo">MKS <span>Musahim Cake Shop</span></div>
+  <div id="bar"><input id="search" type="search" placeholder="Search cakes"><button id="go">Search</button></div>
+</header>
+<main>
+  <section id="shop">
+    <div id="perks"><span>🎂 Fresh Cakes</span><span>🚚 Home Delivery</span><span>💬 WhatsApp Order</span></div>
+    <div id="cats"></div>
+    <div id="voucher"><div id="notice"></div><small id="feeText"></small></div>
+    <div id="hotBox"><h2>Hot deals</h2><div id="hot"></div></div>
+    <h2 id="allTop">Just for you</h2>
+    <div class="grid" id="list"></div>
+    <h2 id="cartTop">Your wishlist</h2>
+    <div id="cart"></div>
+  </section>
+
+  <section id="admin" class="hide">
+    <p id="who">Sign in with your Gmail to publish changes.</p>
+    <button id="google" class="alt">Sign in with Google</button>
+    <h2 id="formTitle">Add a cake</h2>
+    <label>Cake photo<input type="file" id="photo" accept="image/*"></label>
+    <input id="link" type="url" placeholder="Photo link for WhatsApp orders (https://...)">
+    <input id="name" placeholder="Cake name">
+    <input id="price" type="number" placeholder="Price (৳)">
+    <input id="old" type="number" placeholder="Old price for discount (optional)">
+    <input id="weight" placeholder="Weight (e.g. 1 lb)">
+    <textarea id="desc" placeholder="Description"></textarea>
+    <label class="row" style="justify-content:start"><input type="checkbox" id="stock" checked style="width:auto;margin:0"> Available</label>
+    <button id="save">Save cake</button>
+    <h2>Your cakes</h2><div id="manage"></div>
+    <h2>Shop settings</h2>
+    <input id="sNotice" placeholder="Offer or notice">
+    <input id="sPhone" type="tel" placeholder="WhatsApp number (8801XXXXXXXXX)">
+    <input id="sFee" type="number" placeholder="Delivery charge (৳)">
+    <label>Theme colour<input type="color" id="sColor"></label>
+    <button id="saveSet">Save settings</button>
+  </section>
+</main>
+<nav><button id="home">🏠<br>Home</button><button id="toCart">♡<br>Wishlist <b id="count"></b></button><button id="mode">👤<br>Admin</button></nav>
+<div id="toast" class="hide"></div>
+<div id="lock" class="hide"><div class="card pad">
+  <p id="lockMsg"></p>
+  <input id="code" type="password" autocomplete="off">
+  <div class="row"><button class="alt" id="cancel">Cancel</button><button id="open">Open panel</button></div>
+</div></div>
+<div id="login">
+  <svg viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 4c7 9 8 17 0 19-8-2-7-10 0-19z"/>
+    <rect x="46" y="26" width="8" height="16" rx="2"/>
+    <rect x="24" y="44" width="52" height="20" rx="8"/>
+    <rect x="12" y="68" width="76" height="26" rx="8"/>
+    <path d="M12 77q9.5 11 19 0t19 0 19 0 19 0" fill="none" stroke="#fff" stroke-width="4"/>
+  </svg>
+  <strong>MKS</strong>
+  <p>Sweet moments start here</p>
+  <button id="loginGoogle">
+    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="" onerror="this.outerHTML='<b style=&quot;font:700 26px system-ui;color:#4285f4&quot;>G</b>'">
+    <span>Log in with Google</span>
+  </button>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+// Shows messages inside the app, because some previews block pop-ups
+function alert(m){const t=$('toast');t.textContent=m;t.classList.remove('hide');clearTimeout(alert.t);alert.t=setTimeout(()=>t.classList.add('hide'),3000)}
+// All data goes through load() and persist(), so Firebase can be added here later
+function load(){
+  const d={cakes:[],wish:[],set:{notice:'Freshly baked cakes, made to order.',phone:'8801315637084',fee:0,color:'#a8204a'},code:''};
+  try{return Object.assign(d,JSON.parse(localStorage.getItem('mks')))}catch(e){return d}
+}
+let db=load(),editing=null,img='';
+function persist(){
+  try{localStorage.setItem('mks',JSON.stringify(db));return true}
+  catch(e){alert('Could not save on this phone. Storage may be full or blocked.');return false}
+}
+function el(tag,text,cls){const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e}
+function btn(text,fn,cls){const b=el('button',text,cls);b.onclick=fn;return b}
+function pic(src){const i=el('img','','pic');i.src=src;i.alt='Cake';return i}
+
+// A real link, so WhatsApp opens reliably
+function order(c){
+  if(!c.stock)return el('small','Sold out');
+  const a=el('a','Order','order');
+  const msg=`Hello, I want to order: ${c.name} ${c.weight}\nPrice: ৳${c.price}\nDelivery: ৳${db.set.fee}${c.link?'\nPhoto: '+c.link:''}`;
+  a.href=`https://wa.me/${db.set.phone||'8801315637084'}?text=${encodeURIComponent(msg)}`;
+  a.target='_blank';a.rel='noopener';
+  return a;
+}
+function render(){
+  const s=db.set;
+  document.documentElement.style.setProperty('--main',s.color);
+  $('notice').textContent=s.notice;
+  const q=$('search').value.trim().toLowerCase(),found=db.cakes.filter(c=>c.name.toLowerCase().includes(q));
+  $('list').replaceChildren(...found.map(c=>{
+    const card=el('div','','card'),p=el('div','','pad');
+    const has=db.wish.includes(c.id);
+    const fav=btn(has?'In wishlist ♥':'Add to wishlist',()=>{db.wish=has?db.wish.filter(x=>x!==c.id):[...db.wish,c.id];persist();render()},'alt');
+    p.append(el('b',c.name),el('small',c.weight),el('small',c.desc),el('div','৳'+c.price,'price'));
+    if(c.old>c.price){const d=el('div');d.append(el('s','৳'+c.old),el('span',`-${Math.round((1-c.price/c.old)*100)}%`));p.append(d)}
+    p.append(order(c),fav);
+    card.append(pic(c.img),p);return card;
+  }));
+  if(!found.length)$('list').append(el('p',db.cakes.length?'No cake matches your search.':'No cakes yet. Open Admin to add your first one.'));
+  $('count').textContent=db.cakes.filter(c=>db.wish.includes(c.id)).length||'';
+  const rows=db.cakes.filter(c=>db.wish.includes(c.id)).map(c=>{
+    const r=el('div','','row');
+    r.append(el('span',`${c.name}, ৳${c.price}`),order(c),btn('Remove',()=>{db.wish=db.wish.filter(x=>x!==c.id);persist();render()},'alt'));
+    return r;
+  });
+  if(!rows.length)rows.push(el('p','Your wishlist is empty.'));
+  $('cart').replaceChildren(...rows);
+
+  $('manage').replaceChildren(...db.cakes.map(c=>{
+    const r=el('div','','row');
+    const t=el('span',`${c.name}, ৳${c.price}${c.stock?'':' (sold out)'}`);t.style.flex=1;
+    r.append(t,btn('Edit',()=>edit(c),'alt'),btn('Delete',()=>{
+      {cloud(()=>store.collection('cakes').doc(String(c.id)).delete(),'Cake deleted.');if(editing===c.id)edit()}
+    },'alt'));
+    const del=r.lastChild,run=del.onclick;
+    del.onclick=()=>{if(del.textContent==='Tap again')run();else del.textContent='Tap again'};
+    return r;
+  }));
+  
+}
+
+function edit(c){
+  editing=c?c.id:null;img=c?c.img:'';
+  ['link','name','price','old','weight','desc'].forEach(k=>$(k).value=c?c[k]:'');
+  $('old').value=c&&c.old||'';$('link').value=c&&c.link||'';$('stock').checked=c?c.stock:true;$('photo').value='';
+  $('formTitle').textContent=c?'Edit cake':'Add a cake';
+  if(c)scrollTo(0,0);
+}
+// Shrink the photo so it stays small
+$('photo').onchange=e=>{
+  const f=e.target.files[0];if(!f)return;
+  const url=URL.createObjectURL(f),i=new Image();
+  i.onload=()=>{
+    const k=Math.min(1,600/Math.max(i.width,i.height)),cv=document.createElement('canvas');
+    cv.width=i.width*k;cv.height=i.height*k;
+    cv.getContext('2d').drawImage(i,0,0,cv.width,cv.height);
+    img=cv.toDataURL('image/jpeg',.7);URL.revokeObjectURL(url);
+  };
+  i.src=url;
+};
+$('save').onclick=()=>{
+  const c={id:editing||Date.now(),img,link:$('link').value.trim(),name:$('name').value.trim(),price:+$('price').value,old:+$('old').value,weight:$('weight').value,desc:$('desc').value,stock:$('stock').checked};
+  if(!c.img||!c.name||!(c.price>0))return alert('Add a photo, name and price.');
+  cloud(()=>store.collection('cakes').doc(String(c.id)).set(c),'Cake published.',()=>edit());
+};
+$('saveSet').onclick=()=>{
+  const set={notice:$('sNotice').value,phone:$('sPhone').value.replace(/\D/g,''),fee:Math.max(0,+$('sFee').value),color:$('sColor').value};
+  cloud(()=>store.doc('settings/shop').set(set),'Settings published.');
+};
+const hash=s=>String([...s].reduce((h,ch)=>(h*31+ch.charCodeAt(0))>>>0,7));
+function show(admin){
+  $('admin').classList.toggle('hide',!admin);$('shop').classList.toggle('hide',admin);
+  $('mode').textContent=admin?'Exit admin':'👤 Admin';$('bar').classList.toggle('hide',admin);
+  $('logo').textContent=admin?'Admin panel':'MKS – Musahim Cake Shop';scrollTo(0,0);
+  if(admin){const s=db.set;$('sNotice').value=s.notice;$('sPhone').value=s.phone;$('sFee').value=s.fee;$('sColor').value=s.color}
+}
+const ask=t=>{$('lockMsg').textContent=t};
+$('mode').onclick=()=>{
+  if(!$('admin').classList.contains('hide'))return show(false);
+  $('code').value='';$('lock').classList.remove('hide');
+  ask(db.code?'Enter your admin code':'Create your secret admin code (at least 6 characters)');
+};
+$('cancel').onclick=()=>$('lock').classList.add('hide');
+$('open').onclick=()=>{
+  const code=$('code').value;
+  if(!db.code){
+    if(code.length<6)return ask('The code needs at least 6 characters.');
+    db.code=hash(code);persist();
+  }else if(hash(code)!==db.code)return ask('Wrong code. Try again.');
+  $('lock').classList.add('hide');show(true);
+};
+$('search').oninput=render;
+$('home').onclick=()=>{show(false);$('search').value='';render()};
+$('toCart').onclick=()=>{show(false);$('cartTop').scrollIntoView()};
+// Home page extras
+const base=render;
+render=()=>{
+  base();
+  $('feeText').textContent=+db.set.fee?`Delivery charge ৳${db.set.fee}`:'Order easily on WhatsApp';
+  const deals=db.cakes.filter(c=>c.stock).sort((a,b)=>(b.old>b.price)-(a.old>a.price)).slice(0,3);
+  $('hotBox').classList.toggle('hide',!deals.length);
+  $('hot').replaceChildren(...deals.map(c=>{
+    const d=el('div');d.append(pic(c.img),el('p','৳'+c.price));
+    d.onclick=()=>{$('search').value=c.name;render();$('allTop').scrollIntoView()};
+    return d;
+  }));
+};
+$('cats').replaceChildren(...[['🍰','All',''],['🎂','Birthday','birthday'],['🍫','Chocolate','chocolate'],['💍','Wedding','wedding'],['🧁','Cupcake','cup'],['🍓','Fruit','fruit']].map(([icon,name,word])=>{
+  const b=btn('',()=>{$('search').value=word;render();$('allTop').scrollIntoView()});
+  b.append(el('i',icon),name);return b;
+}));
+$('search').oninput=()=>render();
+$('go').onclick=()=>{render();$('allTop').scrollIntoView()};
+render();
+
+// Firebase: cakes and settings are shared with every visitor
+if(window.firebase){
+  firebase.initializeApp({apiKey:"AIzaSyAETHaaNkBERn38V6zIdslxk_gw51B_jQE",authDomain:"cake-shop-c635c.firebaseapp.com",projectId:"cake-shop-c635c",appId:"1:476360562318:web:04446aac5671b5454a1bdf"});
+  var store=firebase.firestore();
+  const fail=e=>alert('Could not load: '+e.code);
+  store.collection('cakes').onSnapshot(q=>{db.cakes=q.docs.map(d=>d.data()).sort((a,b)=>a.id-b.id);persist();render()},fail);
+  store.doc('settings/shop').onSnapshot(d=>{if(d.exists){db.set=d.data();persist();render()}},fail);
+  firebase.auth().onAuthStateChanged(u=>{
+    $('who').textContent=u?'Signed in as '+u.email:'Sign in with your Gmail to publish changes.';
+    $('google').textContent=u?'Sign out':'Sign in with Google';
+    $('login').classList.toggle('hide',!!u);
+    if(!u)show(false);
+  });
+  const signIn=()=>firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>alert('Sign in failed: '+e.code));
+  $('loginGoogle').onclick=signIn;
+  $('google').onclick=()=>firebase.auth().currentUser?firebase.auth().signOut():signIn();
+}else{
+  alert('No internet connection.');
+  $('loginGoogle').onclick=()=>alert('No internet connection.');
+}
+
+async function cloud(job,done,after){
+  if(!window.firebase||!firebase.auth().currentUser)return alert('Sign in with Google first.');
+  alert('Saving...');
+  try{await job();alert(done);if(after)after()}
+  catch(e){alert(e.code==='permission-denied'?'This Gmail is not allowed. Check your Firestore rules.':'Failed: '+e.code)}
+}
+</script>
+</body>
+</html>
